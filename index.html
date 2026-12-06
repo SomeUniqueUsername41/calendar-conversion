@@ -55,6 +55,7 @@
       <option value="electricity">Electricity Age Calendar</option>
       <option value="automobile">Automobile Age Calendar</option>
       <option value="soda">Soda Calendar</option>
+      <option value="disneyland">Disneyland Calendar</option>
     </select>
 
     <label for="input">Enter text with year numbers and/or dates:</label>
@@ -138,6 +139,12 @@
     PSC - Pre-Soda Creation
     <br>
     SC - Soda Consumption</p>
+    <br><br>
+    Disneyland Calendar:
+    <br>
+    BDL - Before Disneyland
+    <br>
+    DLE - Disneyland Era</p>
   </div>
 
   <script>
@@ -157,7 +164,8 @@
     music: { anchor: 1877, afterAbbr: "RMA", beforeAbbr: "BRM" },
     electricity: { anchor: 1882, afterAbbr: "EA", beforeAbbr: "BEA" },
     automobile: { anchor: 1886, afterAbbr: "AA", beforeAbbr: "BAA" },
-    soda: { anchor: 1807, afterAbbr: "SC", beforeAbbr: "PSC" }
+    soda: { anchor: 1807, afterAbbr: "SC", beforeAbbr: "PSC" },
+    disneyland: { anchor: 1955, afterAbbr: "DLE", beforeAbbr: "BDL" }
   };
 
   const monthNames = [
@@ -238,6 +246,9 @@
 
     if (abbr === "SC") return 1807 + num;
     if (abbr === "PSC") return 1807 - num;
+
+    if (abbr === "DLE") return 1955 + num;
+    if (abbr === "BDL") return 1955 - num;
 
     return NaN;
   }
