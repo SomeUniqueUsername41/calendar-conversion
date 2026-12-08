@@ -57,6 +57,7 @@
       <option value="soda">Soda Calendar</option>
       <option value="disneyland">Disneyland Calendar</option>
       <option value="pokemon">Pokémon Calendar</option>
+      <option value="television">Television Calendar</option>
     </select>
 
     <label for="input">Enter text with year numbers and/or dates:</label>
@@ -152,6 +153,12 @@
     BP - Before Pokémon
     <br>
     PA - Pokémon Age</p>
+    <br><br>
+    Television Calendar:
+    <br>
+    BTV - Before Television
+    <br>
+    TVA - Television Age</p>
   </div>
 
   <script>
@@ -173,7 +180,8 @@
     automobile: { anchor: 1886, afterAbbr: "AA", beforeAbbr: "BAA" },
     soda: { anchor: 1807, afterAbbr: "SC", beforeAbbr: "PSC" },
     disneyland: { anchor: 1955, afterAbbr: "DLE", beforeAbbr: "BDL" },
-    pokemon: { anchor: 1995, afterAbbr: "PA", beforeAbbr: "BP" }
+    pokemon: { anchor: 1995, afterAbbr: "PA", beforeAbbr: "BP" },
+    television: { anchor: 1928, afterAbbr: "TVA", beforeAbbr: "BTV" }
   };
 
   const monthNames = [
@@ -260,6 +268,9 @@
 
     if (abbr === "PA") return 1995 + num;
     if (abbr === "BP") return 1995 - num;
+
+    if (abbr === "TVA") return 1928 + num;
+    if (abbr === "BTV") return 1928 - num;
 
     return NaN;
   }
